@@ -5,7 +5,10 @@
 </p>
 
 <p align="center">
-  <img src="../../assets/badges/certificate-fluency.svg" height="42" alt="AI Fluency for Builders" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/dark/certificate-fluency.svg" />
+    <img src="../../assets/badges/light/certificate-fluency.svg" height="50" alt="AI Fluency for Builders" />
+  </picture>
 </p>
 
 # AI Fluency for Builders

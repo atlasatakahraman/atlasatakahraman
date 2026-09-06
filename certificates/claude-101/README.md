@@ -5,7 +5,10 @@
 </p>
 
 <p align="center">
-  <img src="../../assets/badges/certificate-claude.svg" height="42" alt="Claude 101" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/dark/certificate-claude.svg" />
+    <img src="../../assets/badges/light/certificate-claude.svg" height="50" alt="Claude 101" />
+  </picture>
 </p>
 
 # Claude 101

@@ -5,7 +5,10 @@
 </p>
 
 <p align="center">
-  <img src="../../assets/badges/certificate-platform.svg" height="42" alt="Claude Platform 101" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/dark/certificate-platform.svg" />
+    <img src="../../assets/badges/light/certificate-platform.svg" height="50" alt="Claude Platform 101" />
+  </picture>
 </p>
 
 # Claude Platform 101
