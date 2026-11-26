@@ -1,14 +1,5 @@
 <p align="center">
-  <a href="./certificate.pdf">
-    <img src="./certificate.svg" width="100%" alt="AI Fluency for Builders certificate awarded to Atlas Ata Kahraman" />
-  </a>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/dark/certificate-fluency.svg" />
-    <img src="../../assets/badges/light/certificate-fluency.svg" height="50" alt="AI Fluency for Builders" />
-  </picture>
+  <a href="./certificate.pdf"><picture><source media="(max-width: 1279px) and (prefers-color-scheme: dark)" srcset="../../assets/img/cert-ai-fluency-for-builders-phone-dark.svg"><source media="(max-width: 1279px)" srcset="../../assets/img/cert-ai-fluency-for-builders-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/cert-ai-fluency-for-builders-dark.svg"><img src="../../assets/img/cert-ai-fluency-for-builders-light.svg" alt="AI Fluency for Builders, CodePath and Anthropic, July 2026"></picture></a>
 </p>
 
 # AI Fluency for Builders

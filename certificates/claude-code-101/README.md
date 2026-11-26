@@ -1,14 +1,5 @@
 <p align="center">
-  <a href="./certificate.pdf">
-    <img src="./certificate.svg" width="100%" alt="Claude Code 101 certificate awarded to Atlas Ata Kahraman" />
-  </a>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/dark/certificate-code.svg" />
-    <img src="../../assets/badges/light/certificate-code.svg" height="50" alt="Claude Code 101" />
-  </picture>
+  <a href="./certificate.pdf"><picture><source media="(max-width: 1279px) and (prefers-color-scheme: dark)" srcset="../../assets/img/cert-claude-code-101-phone-dark.svg"><source media="(max-width: 1279px)" srcset="../../assets/img/cert-claude-code-101-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/cert-claude-code-101-dark.svg"><img src="../../assets/img/cert-claude-code-101-light.svg" alt="Claude Code 101, Claude Academy, July 2026"></picture></a>
 </p>
 
 # Claude Code 101
