@@ -1,0 +1,47 @@
+# Draws the README's hero from the week's commits and publishes it to the orphan `output` branch,
+# one commit replaced each run, so `main` gets no daily commits and `output` never grows.
+#
+# ACTIVITY_TOKEN: a fine-grained token, Contents: read and Metadata: read on all repositories.
+# live.mjs needs it to count private repos; GITHUB_TOKEN only sees this one.
+name: activity
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # 05:17 Türkiye time, just after the day's rollover
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [assets/live.mjs, assets/live.json, .github/workflows/activity.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity
+  cancel-in-progress: true
+
+jobs:
+  hero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Pinned by commit: a moved tag cannot change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Draw the hero
+        run: bun --bun assets/live.mjs out
+        env:
+          GH_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
+      - name: Publish to output
+        working-directory: out
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "hero: $(date -u +%F)"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
