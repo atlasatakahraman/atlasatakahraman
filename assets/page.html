@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile images</title>
+<!-- The layout source of the README's images. build.ts serves this page with the fonts, measures every
+     box, word, line and icon in headless Edge at the README's two widths (830, and 318: the profile
+     page at a 400px phone; build.ts says why), and draws each [data-img] as an SVG with its text
+     outlined. The hero's graph and stats are slots: live.mjs fills them daily. Approved as
+     .superpowers/previews/profile.html. -->
+<style>
+@font-face{font-family:"Newsreader";src:url(fonts/Newsreader-Variable.ttf);font-weight:400}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk-Variable.ttf);font-weight:100 900}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/JetBrainsMono-Variable.ttf);font-weight:100 800}
+/* Design.md § Tokens (as knowledge's assets/draw.mjs) */
+:root,[data-theme=light]{--page:#ffffff;--chrome:#f9f5f7;--card:#fffbfd;--border:#e2dedf;--sep:#e6e1e3;--text:#1d1619;--dim:#675f62;--accent:#dc1360;--accentText:#9c2f47;--soft:#fadae7;--accentBorder:#e989ae}
+[data-theme=dark]{--page:#0d1117;--chrome:#171315;--card:#1d191b;--border:#2b2729;--sep:#292627;--text:#f1ebed;--dim:#9c9598;--accent:#ff3a78;--accentText:#ffc4dd;--soft:#461f2c;--accentBorder:#844453}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:16px/1.5 "Hanken Grotesk",sans-serif}
+.gh{max-width:912px;margin:0 auto;padding:16px}
+.center{text-align:center}
+svg.i{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:32px 36px;margin:16px 0}
+.kick{display:flex;gap:10px;align-items:center;font:500 13px "Hanken Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.kick svg{color:var(--accent);width:18px;height:18px}
+.serif{font-family:"Newsreader",serif;font-optical-sizing:auto;letter-spacing:-.02em;font-weight:400}
+h1.serif{font-size:46px;line-height:1.08;margin:18px 0 14px}
+h3.serif{font-size:36px;line-height:1.1;margin:14px 0 8px}
+.lead{color:var(--dim);font-size:17px;margin:0;max-width:520px}
+.mono{font-family:"JetBrains Mono",monospace}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.pill{display:inline-flex;height:28px;border:1px solid var(--border);border-radius:6px;overflow:hidden;font-size:13px;color:var(--dim)}
+.pill .k{display:flex;gap:6px;align-items:center;padding:0 9px 0 8px;background:var(--chrome)}
+.pill .k svg{color:var(--accent)}
+.pill .v{display:flex;align-items:center;padding:0 9px;border-left:1px solid var(--border);background:var(--soft);color:var(--accentText);font-weight:500}
+.pill .v.ok{background:var(--card);color:var(--text)}
+.split{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center;margin-top:18px}
+@media (max-width:760px){.split{grid-template-columns:1fr}.card{padding:24px 20px}h1.serif{font-size:36px}}
+/* Each work and certificate card is its own image in the README, so the grids sit outside the cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.w{background:var(--chrome);border:1px solid var(--border);border-radius:10px;padding:20px 20px 16px;color:inherit;display:flex;flex-direction:column}
+.w.on{border-color:var(--accentBorder)}.w.on .top{color:var(--accentText)}
+.w .top{display:flex;justify-content:space-between;align-items:center;font:500 12px "Hanken Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.w .st{display:inline-flex;gap:6px;align-items:center}.w .st svg{color:var(--accent)}
+.w h4{font:400 26px/1.15 "Newsreader";letter-spacing:-.02em;margin:12px 0 6px}
+.w p{margin:0 0 14px;color:var(--dim);font-size:15px}
+.w .tags{margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid var(--sep);padding-top:10px;font:500 11.5px "JetBrains Mono";color:var(--dim);letter-spacing:.04em}
+.w .tags svg{color:var(--accent)}
+.tk{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:22px;background:var(--chrome);border:1px solid var(--border);border-radius:10px;padding:18px 0}
+.tk>div{padding:0 18px;border-left:1px solid var(--sep)}.tk>div:first-child{border-left:0}
+.tk b{display:block;font:500 12px "Hanken Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.tk span{display:block;font-size:15px;line-height:1.75}
+@media (max-width:760px){.tk{grid-template-columns:1fr 1fr;row-gap:16px}.tk>div:nth-child(3){border-left:0}}
+.princ{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.princ div{border-top:1px solid var(--sep);padding-top:12px;font-size:15px;color:var(--dim)}
+.princ strong{display:block;font:400 21px "Newsreader";color:var(--text);margin-bottom:4px}
+@media (max-width:760px){.princ{grid-template-columns:1fr}}
+.cert{display:flex;gap:14px;align-items:center;background:var(--chrome);border:1px solid var(--border);border-radius:10px;padding:14px 18px;color:inherit}
+.cert svg.i{width:20px;height:20px;color:var(--accent)}
+.cert h5{font:400 21px "Newsreader";margin:0;letter-spacing:-.01em}
+.cert small{display:flex;justify-content:space-between;font:500 11.5px "Hanken Grotesk";letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.cert>div{flex:1}
+/* On a phone the README shows these at their own size, so nothing there is under 12px */
+@media (max-width:760px){.w .tags,.cert small{font-size:12px}}
+.graph{width:100%;height:auto;display:block}
+.hero u{white-space:nowrap}
+.card u{text-decoration:underline 3px var(--accent);text-underline-offset:7px;text-decoration-skip-ink:none}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:13px;color:var(--dim);margin-top:10px}
+.stats b{font:500 13px "JetBrains Mono";color:var(--text)}
+.foot{display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px}
+.foot .cta{margin-top:22px}
+@media (max-width:760px){.foot{grid-template-columns:1fr}}
+.cta{display:inline-flex;gap:8px;align-items:center;background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font:500 14px "Hanken Grotesk"}
+[data-theme=dark] .cta{color:#1d1619}
+.sub{color:var(--dim);font-size:13px}
+.sign{display:grid;place-items:center;padding:0 28px}
+.lock{display:block}
+</style>
+</head>
+<body>
+<main class="gh" id="out"></main>
+<script>
+const I = {
+  code:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  radio:'<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19.1"/>',
+  lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  arrow:'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+  hammer:'<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/>',
+  award:'<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><rect x="6" y="2" width="12" height="12" rx="6"/>',
+  mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  yt:'<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
+  twitch:'<path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-10 9V7m5 4V7"/>',
+  chat:'<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
+  brief:'<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  camera:'<rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>',
+  git:'<path d="M6 3v12"/><path d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M15 6a9 9 0 0 0-9 9"/>',
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24">${I[n]}</svg>`;
+const kicker = (icon, s) => `<div class="kick">${ic(icon)}${s}</div>`;
+// data-img names an image; data-phone="0" draws it at one size only (pills and the closing line are
+// shown at their own size on every screen).
+const pill = (img, icon, k, vals) => `<span class="pill" data-img="${img}" data-phone="0"><span class="k">${ic(icon)}${k}</span>${vals.map(([v, c = ""]) => `<span class="v ${c}">${v}</span>`).join("")}</span>`;
+
+// The graph and the stats are slots, filled by live.mjs from the day's counts.
+const hero = `<section class="card hero" data-img="hero">${kicker("code", "Atlas Ata Kahraman · solo indie dev")}<div class="split"><div><h1 class="serif">I build my <u>own tools</u>,<br>end to end.</h1><p class="lead">Design, code and release by one person: local-first desktop apps in TypeScript and Rust, and the engine my coding agents run on.</p></div><div><svg class="graph" data-slot="graph" viewBox="0 0 450 280"></svg></div></div><div class="stats" data-slot="stats"><span><b>0</b> commits this week</span></div></section>`;
+const anchors = `<div class="pills">${[["work", "hammer", "Work"], ["toolkit", "code", "Toolkit"], ["certificates", "award", "Certificates"], ["elsewhere", "radio", "Elsewhere"]].map(([id, i, t]) => pill(`anchor-${id}`, i, t, [])).join("")}</div>`;
+const WORK = [
+  ["knowledge", "01 / Engine", "knowledge", "Memory and rules for coding agents: who you are and what you decided, loaded into every session of every harness.", "RUST · SQLITE · MIT", "Public", "arrow", 0],
+  ["theatlas", "02 / Desktop", "TheAtlas", "Media, library and terminal tools in one Tauri 2 binary, over a shared Next 16 and Rust stack.", "NEXT 16 · TAURI 2 · RUST", "In progress", "lock", 1],
+  ["queue", "03 / Live", "TheAtlas Queue", "The viewer queue for Kick streams: chat joins, you draw the teams, Victory keeps the score.", "NEXT.JS · SUPABASE · KICK", "Public", "arrow", 0],
+  ["dotfiles", "04 / System", "AtlasAta DotFiles", "One desktop, two systems: Windows 10 and Arch with Hyprland, kept apart by branch.", "HYPRLAND · FISH · POWERSHELL", "Public", "arrow", 0],
+];
+const now = `<section class="card" data-img="now">${kicker("hammer", "Now and selected work")}<h3 class="serif">Made to be used.</h3><p class="lead">TheAtlas is the focus now; the rest ships in public.</p></section>`;
+const work = `<div class="grid">${WORK.map(([id, k, n, p, t, s, end, on]) => `<div class="w${on ? " on" : ""}" data-img="work-${id}"><div class="top"><span>${k}</span><span class="st">${ic(on ? "hammer" : "git")}${s}</span></div><h4>${n}</h4><p>${p}</p><div class="tags"><span>${t}</span>${ic(end)}</div></div>`).join("")}</div>`;
+const toolkit = `<section class="card" data-img="toolkit">${kicker("code", "Toolkit / approach")}<h3 class="serif">From first pixel to final binary.</h3><p class="lead">Interface, implementation, the media pipeline, and the machine underneath.</p><div class="tk">${[["Product", ["TypeScript", "Next.js · React", "Tailwind · shadcn/ui"]], ["Native", ["Rust · Tauri 2", "Bun · SQLite", "Supabase"]], ["Media", ["FFmpeg", "ESRGAN · RIFE", "Photoshop · After Effects"]], ["System", ["Arch · Hyprland", "Windows · PowerShell", "fish · Neovim"]]].map(([h, l]) => `<div><b>${h}</b>${l.map(x => `<span>${x}</span>`).join("")}</div>`).join("")}</div><div class="princ"><div><strong>Local by default.</strong>Your files stay on your machine, and nothing I build phones home.</div><div><strong>Verified, not assumed.</strong>A number is measured before it is written down, this page's included.</div><div><strong>Learning in public.</strong>Rust and Tauri, learned by shipping them, often live on stream.</div></div></section>`;
+const CERTS = [["claude-101", "Claude 101", "Claude Academy"], ["claude-code-101", "Claude Code 101", "Claude Academy"], ["claude-platform-101", "Claude Platform 101", "Claude Academy"], ["ai-fluency-for-builders", "AI Fluency for Builders", "CodePath × Anthropic"]];
+const certHead = `<section class="card" data-img="certificates">${kicker("award", "Certificates")}<h3 class="serif">Learning the systems I build with.</h3><p class="lead">Four programs across Claude, its platform, and building with AI.</p></section>`;
+const certs = `<div class="grid">${CERTS.map(([id, t, by]) => `<div class="cert" data-img="cert-${id}">${ic("award")}<div><h5>${t}</h5><small><span>${by}</span><span class="mono">JUL 2026</span></small></div></div>`).join("")}</div>`;
+const foot = `<section class="card" data-img="elsewhere"><div class="foot"><div>${kicker("radio", "Elsewhere")}<h3 class="serif">Watch it get <u>built</u>,<br>in Rust and TypeScript.</h3><p class="lead">Streams, videos and the community around the work.</p><span class="cta">${ic("mail")}Start a conversation</span></div><div class="sign"><svg class="lock" data-lock viewBox="215 238 2130 2074" width="150" height="146"></svg></div></div></section>`;
+// Two YouTube channels: the brand channel and the personal one.
+const socials = `<div class="pills">${pill("social-twitch", "twitch", "Twitch", [["live", "ok"]])}${pill("social-kick", "radio", "Kick", [["live", "ok"]])}${pill("social-youtube-brand", "yt", "YouTube", [["atlasfirarda", "ok"]])}${pill("social-youtube", "yt", "YouTube", [["@atlasatakahraman", "ok"]])}${pill("social-discord", "chat", "Discord", [["community", "ok"]])}${pill("social-instagram", "camera", "Instagram", [["@atlasatakahraman", "ok"]])}${pill("social-bionluk", "brief", "Bionluk", [["hire", "ok"]])}</div>`;
+const closing = `<p class="center"><span class="sub" data-img="closing" data-phone="0">Built in the open, one commit at a time.</span></p>`;
+
+const P = new URLSearchParams(location.search);
+document.documentElement.dataset.theme = P.get("theme") || "light";
+// ?w= sets the README's width exactly; the window only has to fall on the right side of 760.
+if (P.get("w")) document.getElementById("out").style.maxWidth = `${+P.get("w") + 32}px`;
+document.getElementById("out").innerHTML = hero + anchors + now + work + toolkit + certHead + certs + foot + socials + closing;
+
+// ---------- the measure pass: every image's boxes, borders, icons and words, in page pixels ----------
+const hex = c => { const m = c.match(/[\d.]+/g).map(Number); return m.length > 3 && m[3] === 0 ? null : "#" + m.slice(0, 3).map(v => v.toString(16).padStart(2, "0")).join(""); };
+const fontOf = cs => ({ fam: cs.fontFamily.split(",")[0].replace(/"/g, "").trim(), wght: +cs.fontWeight, size: parseFloat(cs.fontSize), ls: cs.letterSpacing === "normal" ? 0 : parseFloat(cs.letterSpacing) });
+// A glyph's box from a Range starts at the font's ascent above the baseline: the offset is measured
+// once per face and size, against a zero-height inline-block, which sits on the baseline.
+const offs = new Map();
+function baseOff(cs) {
+  const key = `${cs.fontFamily}|${cs.fontWeight}|${cs.fontSize}`;
+  if (!offs.has(key)) {
+    const s = document.createElement("span");
+    s.style.cssText = `position:absolute;left:0;top:0;white-space:nowrap;line-height:normal;font-optical-sizing:auto;font-family:${cs.fontFamily};font-weight:${cs.fontWeight};font-size:${cs.fontSize}`;
+    s.innerHTML = 'H<i style="display:inline-block;width:0;height:0"></i>';
+    document.body.append(s);
+    const rg = document.createRange(); rg.selectNodeContents(s.firstChild);
+    offs.set(key, s.lastChild.getBoundingClientRect().bottom - rg.getBoundingClientRect().top);
+    s.remove();
+  }
+  return offs.get(key);
+}
+function text(n, cs, out) {
+  const s = n.data, up = cs.textTransform === "uppercase", off = baseOff(cs), font = fontOf(cs), color = hex(cs.color), rg = document.createRange();
+  // CSS paints a text's underline under its glyphs: one bar per line it spans, spaces included.
+  if (n.parentElement.closest("u")) {
+    rg.selectNodeContents(n);
+    for (const q of rg.getClientRects()) out.push({ k: "rect", x: q.left, y: q.top + off + 7, w: q.width, h: 3, r: 0, fill: hex(cs.textDecorationColor) });
+  }
+  let word = null;
+  const flush = () => { if (word) out.push(word); word = null; };
+  for (let i = 0; i < s.length; i++) {
+    rg.setStart(n, i); rg.setEnd(n, i + 1);
+    const q = rg.getClientRects()[0];
+    if (!q || !q.width || /\s/.test(s[i])) { flush(); continue; }
+    const base = q.top + off, ch = up ? s[i].toUpperCase() : s[i];
+    if (word && Math.abs(word.base - base) < 1) word.t += ch;
+    else { flush(); word = { k: "text", x: q.left, base, t: ch, font, color }; }
+  }
+  flush();
+}
+function walk(el, out) {
+  const cs = getComputedStyle(el), b = el.getBoundingClientRect();
+  // A slot keeps its box and its first line's baseline; live.mjs draws what goes in it.
+  if (el.dataset.slot) {
+    const tmp = []; for (const n of el.childNodes) n.nodeType === 3 ? text(n, cs, tmp) : n.nodeType === 1 && walk(n, tmp);
+    out.push({ k: "slot", name: el.dataset.slot, x: b.left, y: b.top, w: b.width, h: b.height, base: tmp.find(t => t.k === "text")?.base });
+    return;
+  }
+  if (el instanceof SVGSVGElement) { out.push({ k: el.dataset.lock !== undefined ? "lock" : "icon", x: b.left, y: b.top, w: b.width, h: b.height, color: hex(cs.color), inner: el.innerHTML }); return; }
+  const bg = hex(cs.backgroundColor), r = parseFloat(cs.borderTopLeftRadius) || 0;
+  const sides = ["Top", "Right", "Bottom", "Left"].map(s => ({ s, w: parseFloat(cs[`border${s}Width`]) || 0, c: hex(cs[`border${s}Color`]) }));
+  const bw = sides[0].w, uniform = bw && sides.every(x => x.w === bw && x.c === sides[0].c);
+  if (uniform) {
+    out.push({ k: "rect", x: b.left, y: b.top, w: b.width, h: b.height, r, fill: sides[0].c });
+    out.push({ k: "rect", x: b.left + bw, y: b.top + bw, w: b.width - 2 * bw, h: b.height - 2 * bw, r: Math.max(0, r - bw), fill: bg ?? hex(getComputedStyle(el.parentElement).backgroundColor) ?? "none" });
+  } else {
+    if (bg) out.push({ k: "rect", x: b.left, y: b.top, w: b.width, h: b.height, r, fill: bg });
+    for (const { s, w, c } of sides) if (w) out.push({ k: "rect", x: s === "Right" ? b.right - w : b.left, y: s === "Bottom" ? b.bottom - w : b.top, w: s === "Top" || s === "Bottom" ? b.width : w, h: s === "Top" || s === "Bottom" ? w : b.height, r: 0, fill: c });
+  }
+  // A rounded box that hides its overflow clips its children to the inside of its border.
+  const clip = cs.overflow === "hidden" && r;
+  if (clip) out.push({ k: "clip", x: b.left + bw, y: b.top + bw, w: b.width - 2 * bw, h: b.height - 2 * bw, r: Math.max(0, r - bw) });
+  for (const n of el.childNodes) n.nodeType === 3 ? text(n, cs, out) : n.nodeType === 1 && walk(n, out);
+  if (clip) out.push({ k: "end" });
+}
+async function measure() {
+  await document.fonts.ready;
+  const images = [...document.querySelectorAll("[data-img]")].map(el => {
+    const b = el.getBoundingClientRect(), grid = getComputedStyle(el.parentElement);
+    // Two grid columns: each image takes half the gap on its inner side, so two sit side by side
+    // with the grid's gap between their cards.
+    // One column (the phone): the README stacks a pair in one paragraph, where only the line's descender
+    // parts them, so the first takes GitHub's 16px paragraph margin below it, spaced like every other card.
+    let ml = 0, mr = 0, mb = 0;
+    if (grid.display === "grid" && grid.gridTemplateColumns.split(" ").length === 2) {
+      const g = parseFloat(grid.columnGap) / 2;
+      if (b.left - el.parentElement.getBoundingClientRect().left < 1) mr = g; else ml = g;
+    } else if (grid.display === "grid" && [...el.parentElement.children].indexOf(el) % 2 === 0) mb = 16;
+    const items = []; walk(el, items);
+    return { name: el.dataset.img, phone: el.dataset.phone !== "0", x: b.left - ml, y: b.top, w: b.width + ml + mr, h: b.height + mb, items };
+  });
+  const root = getComputedStyle(document.documentElement);
+  const tokens = Object.fromEntries(["card", "chrome", "border", "text", "dim", "accent", "accentText", "soft"].map(k => [k, root.getPropertyValue(`--${k}`).trim()]));
+  document.body.dataset.layout = encodeURIComponent(JSON.stringify({ width: document.getElementById("out").clientWidth - 32, tokens, images }));
+}
+if (P.has("measure")) measure();
+</script>
+</body>
+</html>

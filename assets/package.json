@@ -1,0 +1,9 @@
+{
+  "name": "atlasatakahraman-assets",
+  "description": "Dev tooling for the profile README's images (build.ts). Run `bun install --cwd assets` once; live.mjs, which the activity workflow runs, needs none of it.",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "opentype.js": "2.0.0"
+  }
+}
