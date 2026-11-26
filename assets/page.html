@@ -75,6 +75,9 @@ h3.serif{font-size:36px;line-height:1.1;margin:14px 0 8px}
 .cta{display:inline-flex;gap:8px;align-items:center;background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font:500 14px "Hanken Grotesk"}
 [data-theme=dark] .cta{color:#1d1619}
 .sub{color:var(--dim);font-size:13px}
+/* The closing line carries its own ground, like the pills: a <picture> follows the OS theme, not the
+   viewer's GitHub theme, and bare dim text on the other theme's page is ~3:1. */
+.end{display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid var(--border);border-radius:6px;background:var(--chrome)}
 .sign{display:grid;place-items:center;padding:0 28px}
 .lock{display:block}
 </style>
@@ -121,7 +124,7 @@ const certs = `<div class="grid">${CERTS.map(([id, t, by]) => `<div class="cert"
 const foot = `<section class="card" data-img="elsewhere"><div class="foot"><div>${kicker("radio", "Elsewhere")}<h3 class="serif">Watch it get <u>built</u>,<br>in Rust and TypeScript.</h3><p class="lead">Streams, videos and the community around the work.</p><span class="cta">${ic("mail")}Start a conversation</span></div><div class="sign"><svg class="lock" data-lock viewBox="215 238 2130 2074" width="150" height="146"></svg></div></div></section>`;
 // Two YouTube channels: the brand channel and the personal one.
 const socials = `<div class="pills">${pill("social-twitch", "twitch", "Twitch", [["live", "ok"]])}${pill("social-kick", "radio", "Kick", [["live", "ok"]])}${pill("social-youtube-brand", "yt", "YouTube", [["atlasfirarda", "ok"]])}${pill("social-youtube", "yt", "YouTube", [["@atlasatakahraman", "ok"]])}${pill("social-discord", "chat", "Discord", [["community", "ok"]])}${pill("social-instagram", "camera", "Instagram", [["@atlasatakahraman", "ok"]])}${pill("social-bionluk", "brief", "Bionluk", [["hire", "ok"]])}</div>`;
-const closing = `<p class="center"><span class="sub" data-img="closing" data-phone="0">Built in the open, one commit at a time.</span></p>`;
+const closing = `<p class="center"><span class="sub end" data-img="closing" data-phone="0">Built in the open, one commit at a time.</span></p>`;
 
 const P = new URLSearchParams(location.search);
 document.documentElement.dataset.theme = P.get("theme") || "light";
