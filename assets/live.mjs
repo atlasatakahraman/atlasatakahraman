@@ -195,15 +195,22 @@ export function hero(T, size, theme, data) {
   // The card grows by the phone legend's height; everything under the graph moves down with it.
   const phone = size === "phone", g = graph(T, tok, phone ? [] : names, defs);
   const lg = phone ? legend(T, tok, names, g.lit, defs, t.graph.x, t.graph.w, t.graph.y + t.graph.h) : { svg: "", h: 0 }, dy = lg.h;
-  // The stats: flex, wrapped and centred, 18 between items and 6 between rows, as page.html lays it out.
-  const S = t.stats, num = T.faces.jb500, word = T.faces.hk400, fs = 13;
-  const items = [[fmt(week), " commits this week"], [fmt(data.stars), " stars"], [fmt(data.streak), "-day streak"], [fmt(data.year), " this year"]]
+  // The stats: flex, wrapped and centred, 18 between items and 6 between rows, as page.html lays it out,
+  // but wrapped to the graph's width and centred under it (owner, 2026-11-30); on a phone the two
+  // columns are the same box.
+  const S = t.stats, G = t.graph, num = T.faces.jb500, word = T.faces.hk400, fs = 13;
+  const items = [[fmt(week), " commits this week"], [fmt(data.stars), " total stars"], [fmt(data.streak), "-day streak"], [fmt(data.year), " this year"]]
     .map(([a, b]) => ({ a, b, w: width(num, a, fs) + width(word, b, fs) }));
-  const rows = [[]];
-  for (const it of items) { const row = rows.at(-1), w = row.reduce((s, x) => s + x.w + 18, 0) + it.w; if (row.length && w > S.w) rows.push([it]); else row.push(it); }
+  const span = row => row.reduce((s, x) => s + x.w, 0) + 18 * (row.length - 1);
+  let rows = [[]];
+  for (const it of items) { const row = rows.at(-1); if (row.length && span([...row, it]) > G.w) rows.push([it]); else row.push(it); }
+  // Greedy wrapping strands one stat on the last row (3 + 1); the same number of rows, filled evenly
+  // (2 + 2), reads as a block under the graph. Kept only when every even row still fits.
+  const per = Math.ceil(items.length / rows.length), even = rows.map((_, i) => items.slice(i * per, (i + 1) * per)).filter(r => r.length);
+  if (even.length === rows.length && even.every(r => span(r) <= G.w)) rows = even;
   let stats = "";
   rows.forEach((row, ri) => {
-    let x = S.x + (S.w - (row.reduce((s, x) => s + x.w, 0) + 18 * (row.length - 1))) / 2;
+    let x = G.x + (G.w - span(row)) / 2;
     const base = S.base + dy + ri * (S.h + 6);
     for (const it of row) {
       stats += `<g fill="${tok.text}">${ink(defs, "s", num, it.a, fs, x, base)}</g><g fill="${tok.dim}">${ink(defs, "w", word, it.b, fs, x + width(num, it.a, fs), base)}</g>`;
@@ -212,7 +219,7 @@ export function hero(T, size, theme, data) {
   });
   const h = Math.round(t.h + dy + (rows.length - 1) * (S.h + 6));
   const alt = `Atlas Ata Kahraman, solo indie dev: I build my own tools, end to end. This week ${fmt(week)} commits in ${active} repos, ` +
-    `busiest first: ${names.map(n => `${n.label} ${n.cnt}`).join(", ")}; TheAtlas's count includes the private repos. ${fmt(data.stars)} stars across my repos.`;
+    `busiest first: ${names.map(n => `${n.label} ${n.cnt}`).join(", ")}; TheAtlas's count includes the private repos. ${fmt(data.stars)} total stars across my repos.`;
   const body = `<style>${g.css}</style><defs>${[...defs.values()].join("")}</defs>${t.defs}` +
     `<rect width="${t.w}" height="${h}" rx="${t.r}" fill="${t.border}"/><rect x="1" y="1" width="${t.w - 2}" height="${h - 2}" rx="${t.r - 1}" fill="${t.fill}"/>` +
     t.body + `<svg x="${r(t.graph.x)}" y="${r(t.graph.y)}" width="${r(t.graph.w)}" height="${r(t.graph.h)}" viewBox="0 0 ${BW} ${BH}">${g.body}</svg>` + lg.svg + stats;
