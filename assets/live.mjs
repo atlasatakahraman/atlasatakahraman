@@ -51,7 +51,9 @@ export async function numbers(token, now = new Date()) {
   let i = days.length - 1, streak = 0;
   if (!days[i]) i--;
   while (i >= 0 && days[i]) { streak++; i--; }
-  return { repos, year: cal.totalContributions, streak, now };
+  // Every star on every owned repo, the owner's own and archived repos' included (owner's pick, 2026-11-30).
+  const stars = d.viewer.repositories.nodes.reduce((s, n) => s + n.stargazerCount, 0);
+  return { repos, year: cal.totalContributions, streak, stars, now };
 }
 // Four repos get a name: the maintained ones (pushed in the last 30 days) with the most stars, then
 // the most all-time commits. Private repos stay unnamed; TheAtlas carries their week with its own,
@@ -195,7 +197,7 @@ export function hero(T, size, theme, data) {
   const lg = phone ? legend(T, tok, names, g.lit, defs, t.graph.x, t.graph.w, t.graph.y + t.graph.h) : { svg: "", h: 0 }, dy = lg.h;
   // The stats: flex, wrapped and centred, 18 between items and 6 between rows, as page.html lays it out.
   const S = t.stats, num = T.faces.jb500, word = T.faces.hk400, fs = 13;
-  const items = [[fmt(week), " commits this week"], [fmt(active), " repos touched"], [fmt(data.streak), "-day streak"], [fmt(data.year), " this year"]]
+  const items = [[fmt(week), " commits this week"], [fmt(data.stars), " stars"], [fmt(data.streak), "-day streak"], [fmt(data.year), " this year"]]
     .map(([a, b]) => ({ a, b, w: width(num, a, fs) + width(word, b, fs) }));
   const rows = [[]];
   for (const it of items) { const row = rows.at(-1), w = row.reduce((s, x) => s + x.w + 18, 0) + it.w; if (row.length && w > S.w) rows.push([it]); else row.push(it); }
@@ -210,7 +212,7 @@ export function hero(T, size, theme, data) {
   });
   const h = Math.round(t.h + dy + (rows.length - 1) * (S.h + 6));
   const alt = `Atlas Ata Kahraman, solo indie dev: I build my own tools, end to end. This week ${fmt(week)} commits in ${active} repos, ` +
-    `busiest first: ${names.map(n => `${n.label} ${n.cnt}`).join(", ")}; TheAtlas's count includes the private repos.`;
+    `busiest first: ${names.map(n => `${n.label} ${n.cnt}`).join(", ")}; TheAtlas's count includes the private repos. ${fmt(data.stars)} stars across my repos.`;
   const body = `<style>${g.css}</style><defs>${[...defs.values()].join("")}</defs>${t.defs}` +
     `<rect width="${t.w}" height="${h}" rx="${t.r}" fill="${t.border}"/><rect x="1" y="1" width="${t.w - 2}" height="${h - 2}" rx="${t.r - 1}" fill="${t.fill}"/>` +
     t.body + `<svg x="${r(t.graph.x)}" y="${r(t.graph.y)}" width="${r(t.graph.w)}" height="${r(t.graph.h)}" viewBox="0 0 ${BW} ${BH}">${g.body}</svg>` + lg.svg + stats;
