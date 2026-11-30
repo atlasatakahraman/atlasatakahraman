@@ -6,9 +6,10 @@
 //   GH_TOKEN=<token> bun --bun assets/live.mjs <out-dir>
 //
 // Plain ESM importing only node:fs and node:path, so the workflow runs it with nothing installed.
-// The token reads every owned repo's commits: a fine-grained token with Contents: read and
-// Metadata: read on all repositories (contributionsCollection hides private repos behind one number,
-// even from the owner's own token).
+// The token reads every owned repo it can see. The workflow's token reaches public repos only (owner,
+// 2026-11-30: GitHub would not save "All repositories" on it), so TheAtlas and the private week stay
+// off the live hero. Given Contents: read and Metadata: read on all repositories, the same code counts
+// them (contributionsCollection hides private repos behind one number, even from the owner's token).
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -219,7 +220,8 @@ export function hero(T, size, theme, data) {
   });
   const h = Math.round(t.h + dy + (rows.length - 1) * (S.h + 6));
   const alt = `Atlas Ata Kahraman, solo indie dev: I build my own tools, end to end. This week ${fmt(week)} commits in ${active} repos, ` +
-    `busiest first: ${names.map(n => `${n.label} ${n.cnt}`).join(", ")}; TheAtlas's count includes the private repos. ${fmt(data.stars)} total stars across my repos.`;
+    `busiest first: ${names.map(n => `${n.label} ${n.cnt}`).join(", ")}${names.some(n => n.name === "TheAtlas") ? "; TheAtlas's count includes the private repos" : ""}. ` +
+    `${fmt(data.stars)} total stars across my repos.`;
   const body = `<style>${g.css}</style><defs>${[...defs.values()].join("")}</defs>${t.defs}` +
     `<rect width="${t.w}" height="${h}" rx="${t.r}" fill="${t.border}"/><rect x="1" y="1" width="${t.w - 2}" height="${h - 2}" rx="${t.r - 1}" fill="${t.fill}"/>` +
     t.body + `<svg x="${r(t.graph.x)}" y="${r(t.graph.y)}" width="${r(t.graph.w)}" height="${r(t.graph.h)}" viewBox="0 0 ${BW} ${BH}">${g.body}</svg>` + lg.svg + stats;

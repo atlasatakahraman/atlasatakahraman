@@ -1,8 +1,9 @@
 # Draws the README's hero from the week's commits and publishes it to the orphan `output` branch,
 # one commit replaced each run, so `main` gets no daily commits and `output` never grows.
 #
-# ACTIVITY_TOKEN: a fine-grained token, Contents: read and Metadata: read on all repositories.
-# live.mjs needs it to count private repos; GITHUB_TOKEN only sees this one.
+# ACTIVITY_TOKEN: a fine-grained token. It reaches public repos only (owner, 2026-11-30: GitHub would
+# not save "All repositories" on it); with Contents: read and Metadata: read on all repositories,
+# live.mjs would count the private repos too. GITHUB_TOKEN only sees this one.
 name: activity
 
 on:
